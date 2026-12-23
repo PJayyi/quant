@@ -88,14 +88,24 @@ QuantCU Bootcamp 2026 · Final Project · ธีม A Allocation
 
 8. Method ที่เขียนเอง (เบื้องต้น)
 
-- [ ] Sample covariance matrix เทียบกับ `numpy.cov`
-- [ ] Risk parity เทียบกับ `scipy.optimize`
+- [x] Sample covariance matrix เทียบกับ `numpy.cov`
+- [x] Risk parity เทียบกับ `scipy.optimize`
 
-9. งานที่ต้องตั้งก่อนรันช่วง test (ขั้นที่ 4)
+9. Limit และ kill rule (ตั้งจากช่วง train ของ MV_M, บันทึก 23 ธันวาคม 2026)
 
-- [ ] Limit จาก VaR / Expected Shortfall 95% ช่วง train
-- [ ] Kill rule จาก max drawdown ช่วง train
-- [ ] เพดานขาดทุน 25% ต่อปีเป็น limit อีกข้อ
+ความเสี่ยงช่วง train (ผลตอบแทนรายเดือนสุทธิ ม.ค. 2012 – ธ.ค. 2020):
+- VaR 95% รายเดือน = 1.51%
+- Expected Shortfall 95% รายเดือน = 1.77%
+- Max drawdown = 3.95%
+- ปีปฏิทินที่แย่ที่สุด = −0.08% (2018) ไม่มีปีใดขาดทุนเกิน 25%
+
+กฎที่ใช้ในช่วง test:
+- [x] Limit รายเดือน: ขาดทุนเกิน 1.77% (ES 95%) นับเป็นการทะลุ limit
+- [x] Limit รายปี: ขาดทุนเกิน 25% ในปีปฏิทินใด นับว่าเกินเพดานของกองทุน
+- [x] Kill rule: drawdown (นับจากจุดสูงสุดตั้งแต่ ม.ค. 2021, วัด ณ สิ้นเดือน) ลึกเกิน 7.9% (2 เท่าของ max drawdown ช่วง train)
+- [x] หลัง kill: ถือตั๋วเงินคลังตั้งแต่เดือนถัดไปจนจบช่วง test (ไม่คิดต้นทุนขาย)
+- รายงานผลทั้งแบบเดินต่อจนจบและแบบหยุดตามกฎ
+- ยังไม่ได้รันหรือดูผลช่วง test
 
 
 
